@@ -21287,6 +21287,18 @@
                                                                                                         </svg>
                                                                                                     </span></span></span></button>
                                                                                     </div>
+                                                                                    <nav>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li>
+          <a href="services.html">Services</a>
+        </li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="about-us.html">About us</a></li>
+        <li><a href="career.html">Career</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
                                                                                     <div class="comp-lyzl17nm_r_comp-m8e7mfoz UHSxqn"
                                                                                         id="comp-lyzl17nm_r_comp-m8e7mfoz"
                                                                                         aria-disabled="false"><a
@@ -22296,6 +22308,128 @@
         id="wix-fedops">{"data":{"site":{"metaSiteId":"c3f7ba3d-b4c5-41b9-8d1b-18a5325e1da0","userId":"0e9741a6-2a69-4b32-a07a-e2023e3d45fd","siteId":"84066d78-803c-43a8-8049-20e5e29ad86e","externalBaseUrl":"https:\/\/hari26designs.wixstudio.com\/spshomes","siteRevision":135,"siteType":"UGC","dc":"uw2-pub-1","isResponsive":true,"editorName":"Studio","sessionId":"477110ce-ac45-4183-8aa6-aa9dd013cb14","isSEO":false,"appNameForBiEvents":"wix-studio"},"rollout":{"siteAssetsVersionsRollout":false,"isDACRollout":0,"isTBRollout":false},"fleetConfig":{"fleetName":"wix-thunderbolt","type":"GA","code":0},"requestUrl":"https:\/\/hari26designs.wixstudio.com\/spshomes\/contact","isInSEO":false,"platformOnSite":true}}</script>
     <script>window.fedops = JSON.parse(document.getElementById('wix-fedops').textContent)</script>
 
+    <style>
+    #comp-lyzl17nm_r_comp-m8e76o78 {
+          visibility: hidden;
+        }
+        #comp-lyzl17nm_r_comp-m8e76o7b{
+            display:block;
+        }
+        /* open state when class is present on the element */
+        #comp-lyzl17nm_r_comp-m8e76o78.is-active {
+          visibility: visible;
+        }
+        
+        #comp-lyzl17nm_r_comp-m8e76o7b nav ul {
+              list-style: none;
+              padding: 0;
+              margin: 0;
+            }
+        
+            #comp-lyzl17nm_r_comp-m8e76o7b nav ul li {
+              margin: 15px 0;
+            }
+        
+            #comp-lyzl17nm_r_comp-m8e76o7b nav ul li a {
+              text-decoration: none;
+              font-size: 20px;
+              color: #333;
+              margin-left: 8.148412052117264%;
+position:relative;
+            }
+    </style>
+
+    <script>
+(function(){
+  const OPEN_ID = 'comp-lyzl17nm_r_comp-m8e76o72';
+  const DRAWER_ID = 'comp-lyzl17nm_r_comp-m8e76o78';
+  const CLOSE_ID = 'comp-lyzl17nm_r_comp-m8e76o7g';
+  const TRANSITION_MS = 320; // should match CSS transition
+
+  function dlog(...args){ console.log('[drawer]', ...args); }
+
+  // Quick sanity checks (open your console and verify)
+  dlog('count openBtn:', document.querySelectorAll('#' + OPEN_ID).length);
+  dlog('count drawer:', document.querySelectorAll('#' + DRAWER_ID).length);
+  dlog('count closeBtn:', document.querySelectorAll('#' + CLOSE_ID).length);
+
+  // Remove any previously attached inline hide to avoid conflicts
+  const initialDrawer = document.getElementById(DRAWER_ID);
+  if (initialDrawer) {
+    initialDrawer.style.removeProperty('display');
+    initialDrawer.style.removeProperty('visibility');
+  }
+
+  // Delegated click handler (query elements fresh each click)
+  document.addEventListener('click', function(e){
+    // 1) CLOSE handler first (so clicking close never triggers open)
+    const closeClicked = e.target.closest('#' + CLOSE_ID);
+    if (closeClicked) {
+      dlog('CLOSE clicked (target:', e.target.tagName + ')');
+      e.preventDefault();
+      e.stopPropagation();
+
+      const drawer = document.getElementById(DRAWER_ID);
+      if (!drawer) { dlog('drawer missing'); return; }
+
+      drawer.classList.remove('is-active');
+
+      // Fallback: ensure it's hidden after transition (keeps layout safe)
+      setTimeout(() => {
+        // Only force hide if still not active
+        if (!drawer.classList.contains('is-active')) {
+          drawer.style.visibility = 'hidden';
+          drawer.style.display = 'none';
+          dlog('drawer hidden by fallback inline style');
+        }
+      }, TRANSITION_MS);
+
+      return; // exit early
+    }
+
+    // 2) OPEN handler
+    const openClicked = e.target.closest('#' + OPEN_ID);
+    if (openClicked) {
+      dlog('OPEN clicked (target:', e.target.tagName + ')');
+      const drawer = document.getElementById(DRAWER_ID);
+      if (!drawer) { dlog('drawer missing'); return; }
+
+      // remove any inline hide that might block CSS class
+      drawer.style.removeProperty('display');
+      drawer.style.removeProperty('visibility');
+
+      drawer.classList.add('is-active');
+      return;
+    }
+
+    // 3) Click outside: if drawer is open and click is outside drawer + not on open btn => close
+    const drawerNow = document.getElementById(DRAWER_ID);
+    const openBtnNow = document.getElementById(OPEN_ID);
+    if (drawerNow && drawerNow.classList.contains('is-active')) {
+      // clicked outside drawer
+      if (!drawerNow.contains(e.target) && !(openBtnNow && openBtnNow.contains(e.target))) {
+        dlog('Clicked outside -> closing');
+        drawerNow.classList.remove('is-active');
+        setTimeout(()=> {
+          if (!drawerNow.classList.contains('is-active')) {
+            drawerNow.style.visibility = 'hidden';
+            drawerNow.style.display = 'none';
+            dlog('drawer hidden after outside click');
+          }
+        }, TRANSITION_MS);
+      }
+    }
+  }, false);
+
+  // Extra helpful listener to show what element receives the click (use during debugging)
+  // Uncomment the next block if you want detailed click logs:
+  /*
+  document.addEventListener('click', (e) => {
+    console.log('[click-debug] target:', e.target, 'closest open:', !!e.target.closest('#' + OPEN_ID), 'closest close:', !!e.target.closest('#' + CLOSE_ID));
+  }, true);
+  */
+})();
+</script>
 
     <script
         data-url="https://static.parastorage.com/services/wix-thunderbolt/dist/sendFedopsLoadStarted.inline.dd850d0d.bundle.min.js">(() => { "use strict"; const e = "unknown", r = r => { const t = (o = r.cache, n = r.varnish, `${o || e},${n || e}`); var o, n; return { caching: t, isCached: t.includes("hit"), ...r.microPop ? { microPop: r.microPop } : {} } }, t = (t, o) => { const n = (e => { let r; try { r = e() } catch (e) { r = [] } const t = r.reduce(((e, r) => (e[r.name] = r.description, e)), {}); return { cache: t.cache, varnish: t.varnish, microPop: t.dc } })(o); if (n.cache || n.varnish) return r({ cache: n.cache || e, varnish: n.varnish || e, microPop: n.microPop }); const s = (r => { const t = r.match(/ssr-caching="?cache[,#]\s*desc=([\w-]+)(?:[,#]\s*varnish=(\w+))?(?:[,#]\s*dc[,#]\s*desc=([\w-]+))?(?:"|;|$)/); return t && t.length ? { cache: t[1], varnish: t[2] || e, microPop: t[3] } : null })(t); return s ? r(s) : { caching: e, isCached: !1 } }; function o() { return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (e => { const r = 16 * Math.random() | 0; return ("x" === e ? r : 3 & r | 8).toString(16) })) } const n = e => { let r = !1; if (!/\(iP(hone|ad|od);/i.test(window?.navigator?.userAgent)) try { r = navigator.sendBeacon(e) } catch (e) { } r || ((new Image).src = e) }; !function () { const { site: e, rollout: r, fleetConfig: s, requestUrl: i, isInSEO: a, shouldReportErrorOnlyInPanorama: c } = window.fedops.data, d = (e => { const { userAgent: r } = e.navigator; return /instagram.+google\/google/i.test(r) ? "" : /bot|google(?!play)|phantom|crawl|spider|headless|slurp|facebookexternal|Lighthouse|PTST|^mozilla\/4\.0$|^\s*$/i.test(r) ? "ua" : "" })(window) || (() => { try { if (window.self === window.top) return "" } catch (e) { } return "iframe" })() || (() => { if (!Function.prototype.bind) return "bind"; const { document: e, navigator: r } = window; if (!e || !r) return "document"; const { webdriver: t, userAgent: o, plugins: n, languages: s } = r; if (t) return "webdriver"; if (!n || Array.isArray(n)) return "plugins"; if (Object.getOwnPropertyDescriptor(n, "0")?.writable) return "plugins-extra"; if (!o) return "userAgent"; if (o.indexOf("Snapchat") > 0 && e.hidden) return "Snapchat"; if (!s || 0 === s.length || !Object.isFrozen(s)) return "languages"; try { throw Error() } catch (e) { if (e instanceof Error) { const { stack: r } = e; if (r && / (\(internal\/)|(\(?file:\/)/.test(r)) return "stack" } } return "" })() || (a ? "seo" : ""), p = !!d, { isCached: m, caching: l, microPop: u } = t(document.cookie, (() => performance.getEntriesByType("navigation")[0].serverTiming || [])), w = { WixSite: 1, UGC: 2, Template: 3 }[e.siteType] || 0, h = e.appNameForBiEvents, { isDACRollout: g, siteAssetsVersionsRollout: f } = r, x = g ? 1 : 0, v = f ? 1 : 0, S = 0 === s.code || 1 === s.code ? s.code : null, y = 2 === s.code, b = Date.now() - window.initialTimestamps.initialTimestamp, I = Math.round(performance.now()), { visibilityState: $ } = document, _ = $, { fedops: O, addEventListener: T, thunderboltVersion: A } = window; O.apps = O.apps || {}, O.apps[h] = { startLoadTime: I }, O.sessionId = e.sessionId, O.vsi = o(), O.is_cached = m, O.phaseStarted = E(28), O.phaseEnded = E(22), performance.mark("[cache] " + l + (u ? " [" + u + "]" : "")), O.reportError = (e, r = "load") => { const t = e?.reason || e?.message; t ? (c || k(26, `&errorInfo=${t}&errorType=${r}`), R({ error: { name: r, message: t, stack: e?.stack } })) : e.preventDefault() }, T("error", O.reportError), T("unhandledrejection", O.reportError); let P = !1; function k(r, t = "") { if (i.includes("suppressbi=true")) return; const o = "//frog.wix.com/bolt-performance?src=72&evid=" + r + "&appName=" + h + "&is_rollout=" + S + "&is_company_network=" + y + "&is_sav_rollout=" + v + "&is_dac_rollout=" + x + "&dc=" + e.dc + (u ? "&microPop=" + u : "") + "&is_cached=" + m + "&msid=" + e.metaSiteId + "&session_id=" + window.fedops.sessionId + "&ish=" + p + "&isb=" + p + (p ? "&isbr=" + d : "") + "&vsi=" + window.fedops.vsi + "&caching=" + l + (P ? ",browser_cache" : "") + "&pv=" + _ + "&pn=1&v=" + A + "&url=" + encodeURIComponent(i) + "&st=" + w + `&ts=${b}&tsn=${I}` + t; n(o) } function R({ transaction: r, error: t }) { const o = [{ fullArtifactId: "com.wixpress.html-client.wix-thunderbolt", componentId: "" + ("Studio" === window.fedops.data.site.editorName ? "wix-studio" : "thunderbolt" + (window.fedops.data.site.isResponsive ? "-responsive" : "")), platform: "viewer", msid: window.fedops.data.site.metaSiteId, sessionId: window.fedops.vsi, sessionTime: Date.now() - window.initialTimestamps.initialTimestamp, logLevel: t ? "ERROR" : "INFO", message: t?.message ?? (r?.name && `${r.name} START`), errorName: t?.name, errorStack: t?.stack, transactionName: r?.name, transactionAction: r && "START", isSsr: !1, dataCenter: e.dc, isCached: !!m, isRollout: !!S, isHeadless: !!p, isDacRollout: !!x, isSavRollout: !!v, isCompanyNetwork: !!y }]; try { const e = JSON.stringify({ messages: o }); return navigator.sendBeacon("https://panorama.wixapps.net/api/v1/bulklog", e) } catch (e) { console.error(e) } } function E(e) { return (r, t) => { const o = `&name=${r}&duration=${Date.now() - b}`, n = t && t.paramsOverrides ? Object.keys(t.paramsOverrides).map((e => e + "=" + t.paramsOverrides[e])).join("&") : ""; k(e, n ? `${o}&${n}` : o) } } if (T("pageshow", (({ persisted: e }) => { e && (P || (P = !0, O.is_cached = !0)) }), !0), window.__browser_deprecation__) return; const C = document.referrer ? `&document_referrer=${document.referrer}` : "", N = window.sessionStorage.getItem("isMpa"), D = N ? `&isMpa=${N}` : ""; N && window.sessionStorage.removeItem("isMpa"); let M = window.sessionStorage.getItem("mpaSessionId"); M || (M = o(), window.sessionStorage.setItem("mpaSessionId", M)), k(21, `&platformOnSite=${window.fedops.data.platformOnSite}&mpaSessionId=${M}${C}${D}`), R({ transaction: { name: "PANORAMA_COMPONENT_LOAD" } }) }() })();
